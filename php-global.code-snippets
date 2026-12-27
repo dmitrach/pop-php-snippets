@@ -17,7 +17,6 @@
             "",
             "",
         ],
-        "description": "A base PHP tag.",
     },
     "PHP tag and Strict types": {
         "prefix": ["phpstrict"],
@@ -739,5 +738,4 @@
             "static fn (${2}): ${1|int,float,string,bool,array|} => ${3:'expression'}",
         ],
     },
-    // TODO PHP 8.0 / 8.1 / 8.2
 }
