@@ -1,0 +1,9 @@
+.dockerignore
+.github/**
+.gitignore
+.vscodeignore
+CONTRIBUTING.md
+Dockerfile
+package-lock.json
+scripts/**
+tests/**

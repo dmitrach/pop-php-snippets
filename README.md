@@ -10,12 +10,15 @@ The collection was created in 2021 for personal use and refined over the followi
 
 Examples and short animations showing the prefixes and inserted code can be added here:
 
-<!-- Add screenshots or GIFs under docs/images/ and link them here. -->
+![Step-by-step PHP snippet workflow: file, class, constructor with property promotion, constant, and method](docs/images/workflow-demo.gif)
 
 ## Install
 
-1. Copy `php-global.code-snippets` into your VS Code user snippets directory, or open **Command Palette → Snippets: Configure User Snippets → New Global Snippets file** and use this file's contents.
-2. In a PHP file, type a prefix and choose the matching snippet from IntelliSense. Press **Tab** to move through placeholders.
+Install **Pop PHP Snippets** from the VS Code Extensions view, or run **Extensions: Install from VSIX...** to install a locally packaged build. The Marketplace extension ID is `dmitrach.pop-php-snippets`.
+
+You can also use the snippet file directly: copy `php-global.code-snippets` into your VS Code user snippets directory, or open **Command Palette → Snippets: Configure User Snippets → New Global Snippets file** and paste its contents.
+
+In a PHP file, type a prefix and choose the matching snippet from IntelliSense. Press **Tab** to move through placeholders.
 
 The `scope` property restricts a snippet to PHP documents. Snippets without a scope can be offered more broadly by VS Code.
 

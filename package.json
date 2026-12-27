@@ -1,9 +1,32 @@
 {
-  "private": true,
+  "name": "pop-php-snippets",
+  "displayName": "Pop PHP Snippets",
+  "version": "1.0.0",
+  "publisher": "dmitrach",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "PHP",
+    "snippets"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "php",
+        "path": "./php-global.code-snippets"
+      }
+    ]
+  },
   "scripts": {
     "test": "node scripts/check-snippets.mjs",
     "test:vscode": "node tests/vscode/run.mjs",
-    "test:all": "npm test && npm run test:vscode"
+    "test:all": "npm test && npm run test:vscode",
+    "package:extension": "npx --yes @vscode/vsce package"
   },
   "devDependencies": {
     "@vscode/test-electron": "^2.5.2",
