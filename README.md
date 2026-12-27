@@ -8,9 +8,7 @@ The collection was created in 2021 for personal use and refined over the followi
 
 ## Examples
 
-Examples and short animations showing the prefixes and inserted code can be added here:
-
-![Step-by-step PHP snippet workflow: file, class, constructor with property promotion, constant, and method](docs/images/workflow-demo.gif)
+![Step-by-step PHP snippet workflow: file, class, constructor with property promotion, constant, and method](docs/demo.gif)
 
 ## Install
 
@@ -180,4 +178,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks, Docker, and CI instruct
 
 ## License
 
-No license file is included yet. Add a license before redistributing or reusing this collection if you want to grant explicit reuse permissions.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

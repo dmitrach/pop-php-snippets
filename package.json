@@ -1,8 +1,10 @@
 {
   "name": "pop-php-snippets",
   "displayName": "Pop PHP Snippets",
+  "description": "A curated collection of PHP snippets for Visual Studio Code.",
   "version": "1.0.0",
   "publisher": "dmitrach",
+  "icon": "docs/logo.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
