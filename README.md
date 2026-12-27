@@ -171,6 +171,10 @@ Typed choices are intentionally compact and cover common scalar and array types.
 
 Other snippets use common PHP syntax, but the exact minimum PHP version can depend on the syntax you choose while editing placeholders.
 
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks, Docker, and CI instructions.
+
 ## License
 
 No license file is included yet. Add a license before redistributing or reusing this collection if you want to grant explicit reuse permissions.

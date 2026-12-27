@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node scripts/check-snippets.mjs",
+    "test:vscode": "node tests/vscode/run.mjs",
+    "test:all": "npm test && npm run test:vscode"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^2.5.2",
+    "mocha": "^11.7.5"
+  }
+}

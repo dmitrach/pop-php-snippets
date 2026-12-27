@@ -1,0 +1,7 @@
+{
+  "name": "snippet-expansion-tests",
+  "displayName": "Snippet Expansion Tests",
+  "version": "0.0.1",
+  "publisher": "local-tests",
+  "engines": { "vscode": "^1.90.0" }
+}
