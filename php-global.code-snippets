@@ -1,18 +1,17 @@
 {
     // Pop PHP Snippets
-    // Popular PHP snippets with smart settings and suitable short prefixes.
-    // Some snippets have several prefixes. You can use any of them.
-    // Use `Tab` to navigate through placeholders.
-    // The most popular snippets of PHP to work with OOP, Symfony and Laravel, but it includes only native constructions.
-    // No problems with interfaces and abstract classes.
-    // No unnecessary arguments and other details in snippets.
-    // No too short snippets.
-    // Always unique property and method names.
-    // They were tested to write quickly.
-    // Easy to remenber - предсказуемые структурированные удобонабираемые имена.
+    // PHP snippets for object-oriented programming, shaped by work with Symfony and Laravel.
+    // The snippets use native PHP syntax and are not tied to either framework.
+    // Prefixes are short, structured, and intended to be easy to remember; some snippets have aliases.
+    // Use Tab to move through placeholders after inserting a snippet.
+    // Templates aim to include useful structure without adding unnecessary arguments or details.
+    // Property and method name placeholders use RANDOM suffixes as starting points; review generated names in context.
+    // The collection was refined for quick typing followed by editing.
+    // Typed snippet choices intentionally cover common scalar and array types; edit the type for other PHP types.
     // Tags and strict types
     "PHP tag": {
         "prefix": ["php"],
+        "description": "Insert PHP tag.",
         "body": [
             "<?php",
             "",
@@ -22,6 +21,7 @@
     },
     "PHP tag and Strict types": {
         "prefix": ["phpstrict"],
+        "description": "Insert PHP tag and Strict types.",
         "body": [
             "<?php",
             "",
@@ -32,15 +32,17 @@
     "Strict types": {
         "scope": "php",
         "prefix": ["strict"],
+        "description": "Insert strict types.",
         "body": "declare(strict_types=1);",
     },
     // Classes
     "PHP class": {
         "prefix": "phpclass",
+        "description": "Insert PHP class.",
         "body": [
             "<?php",
             "",
-            "${1|class,interface,trait,abstract class|} ${TM_FILENAME_BASE/[^0-9^a-z]//gi}",
+            "${1|class,interface,trait,abstract class|} ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g}",
             "{",
             "\t${0}",
             "}",
@@ -49,8 +51,9 @@
     "A PHP interface": {
         "scope": "php",
         "prefix": ["icl", "iclass", "interface"],
+        "description": "Insert PHP interface.",
         "body": [
-            "interface ${TM_FILENAME_BASE/[^0-9^a-z]//gi}",
+            "interface ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g}",
             "{",
             "\t${0}",
             "}",
@@ -59,8 +62,9 @@
     "An abstract PHP class": {
         "scope": "php",
         "prefix": ["acl", "aclass", "abstract class"],
+        "description": "Insert abstract PHP class.",
         "body": [
-            "abstract class ${TM_FILENAME_BASE/[^0-9^a-z]//gi}",
+            "abstract class ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g}",
             "{",
             "\t${0}",
             "}",
@@ -69,8 +73,9 @@
     "A simple PHP class": {
         "scope": "php",
         "prefix": "class",
+        "description": "Insert simple PHP class.",
         "body": [
-            "class ${TM_FILENAME_BASE/[^0-9^a-z]//gi}",
+            "class ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g}",
             "{",
             "\t${0}",
             "}",
@@ -79,8 +84,9 @@
     "A PHP class implementation": {
         "scope": "php",
         "prefix": ["cli"],
+        "description": "Insert PHP class implementation.",
         "body": [
-            "class ${TM_FILENAME_BASE/[^0-9^a-z]//gi} implements ${1:AnInterface}",
+            "class ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g} implements ${1:AnInterface}",
             "{",
             "\t${0}",
             "}",
@@ -89,8 +95,9 @@
     "A PHP class extension": {
         "scope": "php",
         "prefix": ["clx"],
+        "description": "Insert PHP class extension.",
         "body": [
-            "class ${TM_FILENAME_BASE/[^0-9^a-z]//gi} extends ${1:ABaseClass}",
+            "class ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g} extends ${1:ABaseClass}",
             "{",
             "\t${0}",
             "}",
@@ -99,8 +106,9 @@
     "A PHP class extension of an interface": {
         "scope": "php",
         "prefix": ["clxi"],
+        "description": "Insert PHP class extension of an interface.",
         "body": [
-            "class ${TM_FILENAME_BASE/[^0-9^a-z]//gi} extends ${1:ABaseClass} implements ${2:AnInterface}",
+            "class ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g} extends ${1:ABaseClass} implements ${2:AnInterface}",
             "{",
             "\t${0}",
             "}",
@@ -109,8 +117,9 @@
     "A PHP trait": {
         "scope": "php",
         "prefix": ["trait"],
+        "description": "Insert PHP trait.",
         "body": [
-            "trait ${TM_FILENAME_BASE/[^0-9^a-z]//gi}",
+            "trait ${TM_FILENAME_BASE/(?:^|[-_. ])([a-zA-Z0-9])|^[0-9]+/${1:/upcase}/g}",
             "{",
             "\t${0}",
             "}",
@@ -121,6 +130,7 @@
     "A method for an interface": {
         "scope": "php",
         "prefix": ["ifun"],
+        "description": "Insert method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2})${0};",
         ],
@@ -128,6 +138,7 @@
     "A typed method for an interface": {
         "scope": "php",
         "prefix": ["itfun", "itypefun"],
+        "description": "Insert typed method for an interface.",
         "body": [
             "public function ${2:functionName${RANDOM}}(${0}): ${1|int,float,string,bool,array,void|};",
         ],
@@ -137,6 +148,7 @@
     "A `bool` method for an interface": {
         "scope": "php",
         "prefix": ["ibfun", "iboolfun"],
+        "description": "Insert bool method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${0}): bool;",
         ],
@@ -144,6 +156,7 @@
     "An `int` method for an interface": {
         "scope": "php",
         "prefix": ["iinfun", "iintfun"],
+        "description": "Insert int method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${0}): int;",
         ],
@@ -151,6 +164,7 @@
     "A `float` method for an interface": {
         "scope": "php",
         "prefix": ["iffun", "ifloatfun"],
+        "description": "Insert float method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${0}): float;",
         ],
@@ -158,6 +172,7 @@
     "A `string` method for an interface": {
         "scope": "php",
         "prefix": ["istrfun", "istringfun"],
+        "description": "Insert string method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${0}): string;",
         ],
@@ -165,6 +180,7 @@
     "An `array` method for an interface": {
         "scope": "php",
         "prefix": ["iarfun", "iarrayfun"],
+        "description": "Insert array method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${0}): array;",
         ],
@@ -172,6 +188,7 @@
     "A `void` method for an interface": {
         "scope": "php",
         "prefix": ["ivfun", "ivoidfun"],
+        "description": "Insert void method for an interface.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${0}): void;",
         ],
@@ -181,6 +198,7 @@
     "An abstract method": {
         "scope": "php",
         "prefix": ["afun", "apfun"],
+        "description": "Insert abstract method.",
         "body": [
             "abstract public function ${1:functionName${RANDOM}}(${2})${0};",
         ],
@@ -188,6 +206,7 @@
     "An abstract protected method": {
         "scope": "php",
         "prefix": ["aprofun"],
+        "description": "Insert abstract protected method.",
         "body": [
             "abstract protected function ${1:functionName${RANDOM}}(${2})${0};",
         ],
@@ -195,6 +214,7 @@
     "An abstract typed method": {
         "scope": "php",
         "prefix": ["atfun", "atypefun"],
+        "description": "Insert abstract typed method.",
         "body": [
             "abstract public function ${2:functionName${RANDOM}}(${0}): ${1|int,float,string,bool,array,void,mixed|};",
         ],
@@ -202,71 +222,85 @@
     "An abstract protected typed method": {
         "scope": "php",
         "prefix": ["aprotfun", "aprotypefun"],
+        "description": "Insert abstract protected typed method.",
         "body": [
             "abstract protected function ${2:functionName${RANDOM}}(${0}): ${1|int,float,string,bool,array,void,mixed|};",
         ],
     },
+    // Typed class constants require PHP 8.3+. Snippets have no built-in PHP-version constraint.
     // Constants
     // It doesn't have a simple `const` without a modifier
     // because it is a bit faster to type such constants without snippets.
     "A public constant": {
         "scope": "php",
         "prefix": ["puco", "const"],
+        "description": "Insert public constant.",
         "body": "public const ${1:NAME_${RANDOM}} = ${2:1};",
     },
     "A public int constant": {
         "scope": "php",
         "prefix": ["pucoi"],
+        "description": "Insert public int constant.",
         "body": "public const int ${1:NAME_${RANDOM}} = ${2:1};",
     },
     "A public float constant": {
         "scope": "php",
         "prefix": ["pucof"],
+        "description": "Insert public float constant.",
         "body": "public const float ${1:NAME_${RANDOM}} = ${2:1.0};",
     },
     "A public string constant": {
         "scope": "php",
         "prefix": ["pucos"],
+        "description": "Insert public string constant.",
         "body": "public const string ${1:NAME_${RANDOM}} = ${2:'1'};",
     },
     "A public array constant": {
         "scope": "php",
         "prefix": ["pucoar"],
+        "description": "Insert public array constant.",
         "body": "public const array ${1:NAME_${RANDOM}} = ${2:[]};",
     },
     "A public bool constant": {
         "scope": "php",
         "prefix": ["pucob"],
+        "description": "Insert public bool constant.",
         "body": "public const bool ${1:NAME_${RANDOM}} = ${2:true};",
     },
     "A private constant": {
         "scope": "php",
         "prefix": ["prico", "priconst"],
+        "description": "Insert private constant.",
         "body": "private const ${1:NAME_${RANDOM}} = ${2:1};",
     },
     "A private int constant": {
         "scope": "php",
         "prefix": ["pricoi"],
+        "description": "Insert private int constant.",
         "body": "private const int ${1:NAME_${RANDOM}} = ${2:1};",
     },
     "A private float constant": {
         "scope": "php",
         "prefix": ["pricof"],
+        "description": "Insert private float constant.",
         "body": "private const float ${1:NAME_${RANDOM}} = ${2:1.0};",
     },
     "A private string constant": {
         "scope": "php",
         "prefix": ["pricos"],
+        "description": "Insert private string constant.",
         "body": "private const string ${1:NAME_${RANDOM}} = ${2:'1'};",
     },
     "A private array constant": {
         "scope": "php",
         "prefix": ["pricoar"],
+        "description": "Insert private array constant.",
         "body": "private const array ${1:NAME_${RANDOM}} = ${2:[]};",
     },
     "A private bool constant": {
         "scope": "php",
         "prefix": ["pricob"],
+        "description": "Insert private bool constant.",
         "body": "private const bool ${1:NAME_${RANDOM}} = ${2:true};",
     },
     // Properties
@@ -274,11 +308,13 @@
     "A property with a modifier": {
         "scope": "php",
         "prefix": ["prop"],
+        "description": "Insert property with a modifier.",
         "body": "${1|private,protected,public|} ${3}\\$${2:property${RANDOM}}${0};",
     },
     "A typed property with a modifier": {
         "scope": "php",
         "prefix": ["tprop"],
+        "description": "Insert typed property with a modifier.",
         "body": "${1|private,protected,public|} ${2|int,float,string,bool,array,mixed|} \\$${3:property${RANDOM}}${0};",
     },
     // Typed properties
@@ -286,76 +322,91 @@
     "An `int` private property": {
         "scope": "php",
         "prefix": ["prii", "priint"],
+        "description": "Insert int private property.",
         "body": "private int \\$${1:property${RANDOM}};",
     },
     "A `float` private property": {
         "scope": "php",
         "prefix": ["prif", "prifloat"],
+        "description": "Insert float private property.",
         "body": "private float \\$${1:property${RANDOM}};",
     },
     "A `bool` private property": {
         "scope": "php",
         "prefix": ["prib", "pribool"],
+        "description": "Insert bool private property.",
         "body": "private bool \\$${1:property${RANDOM}};",
     },
     "A `string` private property": {
         "scope": "php",
         "prefix": ["pris", "pristring"],
+        "description": "Insert string private property.",
         "body": "private string \\$${1:property${RANDOM}};",
     },
     "An `array` private property": {
         "scope": "php",
         "prefix": ["priar", "priarray"],
+        "description": "Insert array private property.",
         "body": "private array \\$${1:property${RANDOM}};",
     },
     "An `int` protected property": {
         "scope": "php",
         "prefix": ["proi", "proint"],
+        "description": "Insert int protected property.",
         "body": "protected int \\$${1:property${RANDOM}};",
     },
     "A `float` protected property": {
         "scope": "php",
         "prefix": ["prof", "profloat"],
+        "description": "Insert float protected property.",
         "body": "protected float \\$${1:property${RANDOM}};",
     },
     "A `bool` protected property": {
         "scope": "php",
         "prefix": ["prob", "probool"],
+        "description": "Insert bool protected property.",
         "body": "protected bool \\$${1:property${RANDOM}};",
     },
     "A `string` protected property": {
         "scope": "php",
         "prefix": ["pros", "prostring"],
+        "description": "Insert string protected property.",
         "body": "protected string \\$${1:property${RANDOM}};",
     },
     "An `array` protected property": {
         "scope": "php",
         "prefix": ["proar", "proarray"],
+        "description": "Insert array protected property.",
         "body": "protected array \\$${1:property${RANDOM}};",
     },
     "An `int` public property": {
         "scope": "php",
         "prefix": ["pui", "puint"],
+        "description": "Insert int public property.",
         "body": "public int \\$${1:property${RANDOM}};",
     },
     "A `float` public property": {
         "scope": "php",
         "prefix": ["puf", "pufloat"],
+        "description": "Insert float public property.",
         "body": "public float \\$${1:property${RANDOM}};",
     },
     "A `bool` public property": {
         "scope": "php",
         "prefix": ["pub", "pubool"],
+        "description": "Insert bool public property.",
         "body": "public bool \\$${1:property${RANDOM}};",
     },
     "A `string` public property": {
         "scope": "php",
         "prefix": ["pus", "pustring"],
+        "description": "Insert string public property.",
         "body": "public string \\$${1:property${RANDOM}};",
     },
     "An `array` public property": {
         "scope": "php",
         "prefix": ["puar", "puarray"],
+        "description": "Insert array public property.",
         "body": "public array \\$${1:property${RANDOM}};",
     },
     // Constructors
@@ -363,6 +414,7 @@
     "An empty constructor": {
         "scope": "php",
         "prefix": ["con"],
+        "description": "Insert empty constructor.",
         "body": [
             "public function __construct(${0})",
             "{",
@@ -372,6 +424,7 @@
     "A constructor with a parameter": {
         "scope": "php",
         "prefix": ["conarg", "conpar"],
+        "description": "Insert constructor with a parameter.",
         "body": [
             "private \\$${1:parameter};",
             "",
@@ -384,6 +437,7 @@
     "A multiline constructor with a property promotion": {
         "scope": "php",
         "prefix": ["mcon", "conprop"],
+        "description": "Insert multiline constructor with a property promotion.",
         "body": [
             "public function __construct(",
             "\t${3:private} ${2}\\$${1:property},",
@@ -398,82 +452,98 @@
     "An `int` private property promotion": {
         "scope": "php",
         "prefix": ["cprii", "cpriint"],
+        "description": "Insert int private property promotion.",
         "body": "private int \\$${1:property${RANDOM}},",
     },
     "A `float` private property promotion": {
         "scope": "php",
         "prefix": ["cprif", "cprifloat"],
+        "description": "Insert float private property promotion.",
         "body": "private float \\$${1:property${RANDOM}},",
     },
     "A `bool` private property promotion": {
         "scope": "php",
         "prefix": ["cprib", "cpribool"],
+        "description": "Insert bool private property promotion.",
         "body": "private bool \\$${1:property${RANDOM}},",
     },
     "A `string` private property promotion": {
         "scope": "php",
         "prefix": ["cpris", "cpristring"],
+        "description": "Insert string private property promotion.",
         "body": "private string \\$${1:property${RANDOM}},",
     },
     "An `array` private property promotion": {
         "scope": "php",
         "prefix": ["cpriar", "cpriarray"],
+        "description": "Insert array private property promotion.",
         "body": "private array \\$${1:property${RANDOM}},",
     },
     "An `int` protected property promotion": {
         "scope": "php",
         "prefix": ["cproi", "cproint"],
+        "description": "Insert int protected property promotion.",
         "body": "protected int \\$${1:property${RANDOM}},",
     },
     "A `float` protected property promotion": {
         "scope": "php",
         "prefix": ["cprof", "cprofloat"],
+        "description": "Insert float protected property promotion.",
         "body": "protected float \\$${1:property${RANDOM}},",
     },
     "A `bool` protected property promotion": {
         "scope": "php",
         "prefix": ["cprob", "cprobool"],
+        "description": "Insert bool protected property promotion.",
         "body": "protected bool \\$${1:property${RANDOM}},",
     },
     "A `string` protected property promotion": {
         "scope": "php",
         "prefix": ["cpros", "cprostring"],
+        "description": "Insert string protected property promotion.",
         "body": "protected string \\$${1:property${RANDOM}},",
     },
     "An `array` protected property promotion": {
         "scope": "php",
         "prefix": ["cproar", "cproarray"],
+        "description": "Insert array protected property promotion.",
         "body": "protected array \\$${1:property${RANDOM}},",
     },
     "An `int` public property promotion": {
         "scope": "php",
         "prefix": ["cpui", "cpuint"],
+        "description": "Insert int public property promotion.",
         "body": "public int \\$${1:property${RANDOM}},",
     },
     "A `float` public property promotion": {
         "scope": "php",
         "prefix": ["cpuf", "cpufloat"],
+        "description": "Insert float public property promotion.",
         "body": "public float \\$${1:property${RANDOM}},",
     },
     "A `bool` public property promotion": {
         "scope": "php",
         "prefix": ["cpub", "cpubool"],
+        "description": "Insert bool public property promotion.",
         "body": "public bool \\$${1:property${RANDOM}},",
     },
     "A `string` public property promotion": {
         "scope": "php",
         "prefix": ["cpus", "cpustring"],
+        "description": "Insert string public property promotion.",
         "body": "public string \\$${1:property${RANDOM}},",
     },
     "An `array` public property promotion": {
         "scope": "php",
         "prefix": ["cpuar", "cpuarray"],
+        "description": "Insert array public property promotion.",
         "body": "public array \\$${1:property${RANDOM}},",
     },
     // Methods
     "A public method": {
         "scope": "php",
         "prefix": "fun",
+        "description": "Insert public method.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2})${3}",
             "{",
@@ -484,6 +554,7 @@
     "A protected method": {
         "scope": "php",
         "prefix": "profun",
+        "description": "Insert protected method.",
         "body": [
             "protected function ${1:functionName${RANDOM}}(${2})${3}",
             "{",
@@ -494,6 +565,7 @@
     "A private method": {
         "scope": "php",
         "prefix": "prifun",
+        "description": "Insert private method.",
         "body": [
             "private function ${1:functionName${RANDOM}}(${2})${3}",
             "{",
@@ -504,6 +576,7 @@
     "A public static method": {
         "scope": "php",
         "prefix": "sfun",
+        "description": "Insert public static method.",
         "body": [
             "public static function ${1:functionName${RANDOM}}(${2})${3}",
             "{",
@@ -516,6 +589,7 @@
     "A `bool` public function": {
         "scope": "php",
         "prefix": ["bfun", "boolfun"],
+        "description": "Insert bool public function.",
         "body": [
             "public function ${1:isFunctionName${RANDOM}}(${2}): bool",
             "{",
@@ -526,6 +600,7 @@
     "An `int` public function": {
         "scope": "php",
         "prefix": ["infun", "intfun"],
+        "description": "Insert int public function.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2}): int",
             "{",
@@ -536,6 +611,7 @@
     "A `float` public function": {
         "scope": "php",
         "prefix": ["ffun", "floatfun"],
+        "description": "Insert float public function.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2}): float",
             "{",
@@ -546,6 +622,7 @@
     "A `string` public function": {
         "scope": "php",
         "prefix": ["strfun", "stringfun"],
+        "description": "Insert string public function.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2}): string",
             "{",
@@ -556,6 +633,7 @@
     "An `array` public function": {
         "scope": "php",
         "prefix": ["arfun", "arrayfun"],
+        "description": "Insert array public function.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2}): array",
             "{",
@@ -566,6 +644,7 @@
     "A `void` public function": {
         "scope": "php",
         "prefix": ["vfun", "voidfun"],
+        "description": "Insert void public function.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2}): void",
             "{",
@@ -576,6 +655,7 @@
     "A `mixed` public function": {
         "scope": "php",
         "prefix": ["mfun", "mixfun", "mixedfun"],
+        "description": "Insert mixed public function.",
         "body": [
             "public function ${1:functionName${RANDOM}}(${2}): mixed",
             "{",
@@ -588,6 +668,7 @@
     "An anonymous static function": {
         "scope": "php",
         "prefix": ["asfun", "ansfun"],
+        "description": "Insert anonymous static function.",
         "body": [
             "static function (${1})${2} {",
             "\t${3}",
@@ -597,6 +678,7 @@
     "An anonymous static typed function": {
         "scope": "php",
         "prefix": ["astfun"],
+        "description": "Insert anonymous static typed function.",
         "body": [
             "static function (${2}): ${1|bool,int,float,string,void,array|} {",
             "\t${3}",
@@ -606,6 +688,7 @@
     "An anonymous function": {
         "scope": "php",
         "prefix": ["anfun"],
+        "description": "Insert anonymous function.",
         "body": [
             "function (${1})${2} {",
             "\t${3}",
@@ -615,6 +698,7 @@
     "An anonymous typed function": {
         "scope": "php",
         "prefix": ["antfun"],
+        "description": "Insert anonymous typed function.",
         "body": [
             "function (${2}): ${1|bool,int,float,string,void,array|} {",
             "\t${3}",
@@ -623,32 +707,36 @@
     },
     // Arrow functions
     // Format: `s` (static) or without prefix + `t` (typed) or without prefix + `fn`
-    "An arraw function": {
+    "An arrow function": {
         "scope": "php",
         "prefix": "fn",
+        "description": "Insert arrow function.",
         "body": [
             "fn (${2})${3} => ${1:'expression'}",
         ],
     },
-    "A static arraw function": {
+    "A static arrow function": {
         "scope": "php",
         "prefix": ["static fn", "sfn"],
+        "description": "Insert static arrow function.",
         "body": [
             "static fn (${2})${3} => ${1:'expression'}",
         ],
     },
-    "A typed arraw function": {
+    "A typed arrow function": {
         "scope": "php",
         "prefix": ["tfn"],
+        "description": "Insert typed arrow function.",
         "body": [
-            "fn (${2}): ${1|int,float,string,bool,array,void|} => ${3:'expression'}",
+            "fn (${2}): ${1|int,float,string,bool,array|} => ${3:'expression'}",
         ],
     },
-    "A static typed arraw function": {
+    "A static typed arrow function": {
         "scope": "php",
         "prefix": ["static tfn", "stfn"],
+        "description": "Insert static typed arrow function.",
         "body": [
-            "static fn (${2}): ${1|int,float,string,bool,array,void|} => ${3:'expression'}",
+            "static fn (${2}): ${1|int,float,string,bool,array|} => ${3:'expression'}",
         ],
     },
     // TODO PHP 8.0 / 8.1 / 8.2
