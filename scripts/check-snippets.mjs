@@ -5,6 +5,13 @@ const require = createRequire(import.meta.url);
 const { parseJsonc } = require('./jsonc.cjs');
 
 const snippetsFile = 'php-global.code-snippets';
+const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const snippetContribution = manifest.contributes?.snippets?.find(entry => entry.path === `./${snippetsFile}`);
+if (snippetContribution?.language !== 'php') {
+  console.error(`package.json must contribute ${snippetsFile} to the php language.`);
+  process.exit(1);
+}
+
 let snippets;
 try {
   snippets = parseJsonc(fs.readFileSync(snippetsFile, 'utf8'));
@@ -46,11 +53,11 @@ for (const [name, snippet] of definitions) {
     }
   }
 
-  if (snippet.scope !== undefined && typeof snippet.scope !== 'string') {
-    errors.push(`${name}: scope must be a string`);
+  if (snippet.scope !== undefined && snippet.scope !== 'php') {
+    errors.push(`${name}: scope must be "php" when specified`);
   }
-  if (snippet.description !== undefined && typeof snippet.description !== 'string') {
-    errors.push(`${name}: description must be a string`);
+  if (typeof snippet.description !== 'string' || !snippet.description.trim()) {
+    errors.push(`${name}: description must be a non-empty string`);
   }
 }
 

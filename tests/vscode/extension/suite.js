@@ -37,18 +37,40 @@ function lintPhp(name, expanded) {
   }
 }
 
+function snippetVariants(body) {
+  const variants = [['default', body]];
+  for (const match of body.matchAll(/\$\{(\d+)\|([^{}]*?)\|\}/g)) {
+    for (const option of match[2].split(',')) {
+      variants.push([`choice ${match[1]}: ${option}`, body.replace(match[0], option)]);
+    }
+  }
+  return variants;
+}
+
 suite('PHP snippet expansion', () => {
+  test('loads the PHP snippets extension manifest', () => {
+    const extension = vscode.extensions.getExtension('dmitrach.pop-php-snippets');
+    assert.ok(extension, 'Pop PHP Snippets extension was not loaded');
+    assert.ok(extension.packageJSON.contributes.snippets.some(entry =>
+      entry.language === 'php' && entry.path === './php-global.code-snippets'));
+  });
+
   for (const [name, definition] of Object.entries(snippets)) {
-    test(name, async () => {
-      const body = Array.isArray(definition.body) ? definition.body.join('\n') : definition.body;
-      const document = await vscode.workspace.openTextDocument({ language: 'php', content: '' });
-      await vscode.window.showTextDocument(document);
-      await vscode.commands.executeCommand('editor.action.insertSnippet', { snippet: body });
-      const expanded = document.getText();
-      assert.ok(expanded.trim(), `${name} expanded to empty text`);
-      assert.doesNotMatch(expanded, /\$\{(?:\d|TM_|RANDOM|CLIPBOARD)/, `${name} left an unresolved placeholder: ${expanded}`);
-      lintPhp(name, expanded);
-      await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
-    });
+    const body = Array.isArray(definition.body) ? definition.body.join('\n') : definition.body;
+    for (const [variant, snippet] of snippetVariants(body)) {
+      test(variant === 'default' ? name : `${name} (${variant})`, async () => {
+        const document = await vscode.workspace.openTextDocument({ language: 'php', content: '' });
+        await vscode.window.showTextDocument(document);
+        try {
+          await vscode.commands.executeCommand('editor.action.insertSnippet', { snippet });
+          const expanded = document.getText();
+          assert.ok(expanded.trim(), `${name} expanded to empty text`);
+          assert.doesNotMatch(expanded, /\$\{(?:\d|TM_|RANDOM|CLIPBOARD)/, `${name} left an unresolved placeholder: ${expanded}`);
+          lintPhp(name, expanded);
+        } finally {
+          await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+        }
+      });
+    }
   }
 });

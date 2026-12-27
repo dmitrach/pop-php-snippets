@@ -18,7 +18,7 @@ Structural validation parses `php-global.code-snippets` as JSONC, validates snip
 npm test
 ```
 
-The VS Code integration suite launches the Extension Host, expands every snippet body, checks for unresolved placeholders, and runs `php -l` on each expanded result. It requires PHP. To use an already installed VS Code instead of downloading a test build, set `VSCODE_EXECUTABLE_PATH`:
+The VS Code integration suite loads this extension in the Extension Host, expands every snippet body and each selectable choice, checks for unresolved placeholders, and runs `php -l` on each expanded result. It requires PHP. To use an already installed VS Code instead of downloading a test build, set `VSCODE_EXECUTABLE_PATH`:
 
 ```sh
 VSCODE_EXECUTABLE_PATH=/usr/share/code/code npm run test:vscode
@@ -49,4 +49,4 @@ The image includes the shared libraries required by VS Code/Electron and Xvfb wi
 
 ## GitHub Actions
 
-The workflow runs the full test suite on pushes and pull requests using a GitHub-hosted Ubuntu runner.
+The CI workflow runs the full test suite on pushes and pull requests using a GitHub-hosted Ubuntu runner.

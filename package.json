@@ -1,11 +1,19 @@
 {
   "name": "pop-php-snippets",
   "displayName": "Pop PHP Snippets",
-  "description": "A curated collection of PHP snippets for Visual Studio Code.",
+  "description": "PHP code snippets for VS Code: classes, methods, properties, constructors, constants, closures, and arrow functions.",
   "version": "1.0.0",
   "publisher": "dmitrach",
   "icon": "docs/logo.png",
-  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmitrach/pop-php-snippets.git"
+  },
+  "homepage": "https://github.com/dmitrach/pop-php-snippets#readme",
+  "bugs": {
+    "url": "https://github.com/dmitrach/pop-php-snippets/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -14,7 +22,20 @@
   ],
   "keywords": [
     "PHP",
-    "snippets"
+    "PHP snippets",
+    "PHP code snippets",
+    "PHP templates",
+    "PHP boilerplate",
+    "PHP classes",
+    "PHP interfaces",
+    "PHP traits",
+    "PHP functions",
+    "PHP methods",
+    "PHP properties",
+    "PHP constructors",
+    "PHP constants",
+    "PHP closures",
+    "PHP arrow functions"
   ],
   "contributes": {
     "snippets": [
@@ -28,7 +49,7 @@
     "test": "node scripts/check-snippets.mjs",
     "test:vscode": "node tests/vscode/run.mjs",
     "test:all": "npm test && npm run test:vscode",
-    "package:extension": "npx --yes @vscode/vsce package"
+    "package:extension": "npx --yes @vscode/vsce@4.0.2 package"
   },
   "devDependencies": {
     "@vscode/test-electron": "^2.5.2",

@@ -1,10 +1,6 @@
 # Pop PHP Snippets
 
-A personal collection of PHP snippets for Visual Studio Code. The snippets focus on native PHP syntax and quick insertion of common object-oriented building blocks: classes, interfaces, traits, methods, properties, constants, constructors, closures, and arrow functions.
-
-The collection was created in 2021 for personal use and refined over the following months for fast typing followed by quick editing. Prefixes were chosen to be short, memorable, structured, and easy to pronounce. This is a preserved record of that work, published publicly at the end of 2026.
-
-> In the age of AI, hand-curated snippet collections and code templates may no longer be a current way to produce code. This repository is published to preserve the result of that work.
+Pop PHP Snippets is a curated PHP code snippet pack for Visual Studio Code. It provides short prefixes for classes, interfaces, traits, properties, constructors, methods, constants, closures, and arrow functions, including typed templates and constructor property promotion. The snippets use native PHP syntax and have no framework or runtime dependency.
 
 ## Examples
 
@@ -14,26 +10,30 @@ The collection was created in 2021 for personal use and refined over the followi
 
 Install **Pop PHP Snippets** from the VS Code Extensions view, or run **Extensions: Install from VSIX...** to install a locally packaged build. The Marketplace extension ID is `dmitrach.pop-php-snippets`.
 
-You can also use the snippet file directly: copy `php-global.code-snippets` into your VS Code user snippets directory, or open **Command Palette → Snippets: Configure User Snippets → New Global Snippets file** and paste its contents.
+You can also use the snippet file directly: copy `php-global.code-snippets` into your VS Code user snippets directory, or open **Command Palette → Snippets: Configure User Snippets → New Global Snippets file** and paste its contents. In a global user snippets file, entries without a `scope` are available in every language; add `"scope": "php"` to those entries if you want to restrict them to PHP.
 
-In a PHP file, type a prefix and choose the matching snippet from IntelliSense. Press **Tab** to move through placeholders.
+In a PHP file, type a prefix and choose the matching snippet from the editor's suggestion list. Press **Tab** to move through placeholders.
 
-The `scope` property restricts a snippet to PHP documents. Snippets without a scope can be offered more broadly by VS Code.
+The extension declares this snippet file for the `php` language, so the extension's snippets are offered in PHP documents. In a global user snippets file, the entries without an individual `scope` are available in every language.
 
 ### Suggestions and extensions
 
-VS Code can show suggestions from language extensions alongside snippets. To hide extension-provided suggestions, set `editor.suggest.showExtensions` to `false`. To control where snippets appear in the suggestion list, set `editor.snippetSuggestions` to `top`, `bottom`, or `inline`.
+The following settings put snippets at the top of the editor's suggestion list and enable quick suggestions in code, comments, and strings:
 
-For example, add this to `settings.json` to put snippets first and hide extension suggestions:
+For example, add this to `settings.json` to put snippets first:
 
 ```json
 {
   "editor.snippetSuggestions": "top",
-  "editor.suggest.showExtensions": false
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": true,
+    "strings": true
+  }
 }
 ```
 
-These settings affect suggestions in the editor; they do not remove or disable the extensions themselves.
+These settings control suggestion order and where quick suggestions appear.
 
 ## Prefix conventions
 
@@ -164,6 +164,7 @@ Typed choices are intentionally compact and cover common scalar and array types.
 
 ## Compatibility notes
 
+- VS Code 1.90 or later, as declared in the extension manifest.
 - Typed class constants: PHP 8.3+.
 - Constructor property promotion: PHP 8.0+.
 - Arrow functions: PHP 7.4+.
@@ -175,6 +176,10 @@ Other snippets use common PHP syntax, but the exact minimum PHP version can depe
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks, Docker, and CI instructions.
+
+## Background
+
+This collection began as a personal set of PHP snippets in 2021 and was refined over the following months for quick typing followed by editing. It is now published as a reusable VS Code snippet pack.
 
 ## License
 
