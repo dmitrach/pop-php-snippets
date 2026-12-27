@@ -2,38 +2,9 @@
 
 Pop PHP Snippets is a curated PHP code snippet pack for Visual Studio Code. It provides short prefixes for classes, interfaces, traits, properties, constructors, methods, constants, closures, and arrow functions, including typed templates and constructor property promotion. The snippets use native PHP syntax and have no framework or runtime dependency.
 
-## Examples
+**[Install](#install-and-compatibility)**
 
 ![Step-by-step PHP snippet workflow: file, class, constructor with property promotion, constant, and method](docs/demo.gif)
-
-## Install
-
-Install **Pop PHP Snippets** from the VS Code Extensions view, or run **Extensions: Install from VSIX...** to install a locally packaged build. The Marketplace extension ID is `dmitrach.pop-php-snippets`.
-
-You can also use the snippet file directly: copy `php-global.code-snippets` into your VS Code user snippets directory, or open **Command Palette → Snippets: Configure User Snippets → New Global Snippets file** and paste its contents. In a global user snippets file, entries without a `scope` are available in every language; add `"scope": "php"` to those entries if you want to restrict them to PHP.
-
-In a PHP file, type a prefix and choose the matching snippet from the editor's suggestion list. Press **Tab** to move through placeholders.
-
-The extension declares this snippet file for the `php` language, so the extension's snippets are offered in PHP documents. In a global user snippets file, the entries without an individual `scope` are available in every language.
-
-### Suggestions and extensions
-
-The following settings put snippets at the top of the editor's suggestion list and enable quick suggestions in code, comments, and strings:
-
-For example, add this to `settings.json` to put snippets first:
-
-```json
-{
-  "editor.snippetSuggestions": "top",
-  "editor.quickSuggestions": {
-    "other": true,
-    "comments": true,
-    "strings": true
-  }
-}
-```
-
-These settings control suggestion order and where quick suggestions appear.
 
 ## Prefix conventions
 
@@ -162,7 +133,32 @@ Property promotion requires PHP 8.0 or later. It is available for private, prote
 
 Typed choices are intentionally compact and cover common scalar and array types. Edit the type or body after insertion for other PHP types and signatures.
 
-## Compatibility notes
+## Install and compatibility
+
+Install **Pop PHP Snippets** from the VS Code Extensions view, or run **Extensions: Install from VSIX...** to install a locally packaged build. The Marketplace extension ID is `dmitrach.pop-php-snippets`.
+
+You can also use the snippet file directly: copy `php-global.code-snippets` into your VS Code user snippets directory, or open **Command Palette → Snippets: Configure User Snippets → New Global Snippets file** and paste its contents. In a global user snippets file, entries without a `scope` are available in every language; add `"scope": "php"` to those entries if you want to restrict them to PHP.
+
+In a PHP file, type a prefix and choose the matching snippet from the editor's suggestion list. Press **Tab** to move through placeholders. The extension declares this snippet file for the `php` language, so the extension's snippets are offered in PHP documents. In a global user snippets file, entries without an individual `scope` are available in every language.
+
+### Suggestions and extensions
+
+To put snippets at the top of the editor's suggestion list and enable quick suggestions in code, comments, and strings, add this to `settings.json`:
+
+```json
+{
+  "editor.snippetSuggestions": "top",
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": true,
+    "strings": true
+  }
+}
+```
+
+These settings control suggestion order and where quick suggestions appear.
+
+### Compatibility notes
 
 - VS Code 1.90 or later, as declared in the extension manifest.
 - Typed class constants: PHP 8.3+.
