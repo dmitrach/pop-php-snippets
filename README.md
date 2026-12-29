@@ -173,6 +173,8 @@ Other snippets use common PHP syntax, but the exact minimum PHP version can depe
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks, Docker, and CI instructions.
 
+See [CHANGELOG.md](CHANGELOG.md) for release history.
+
 ## Background
 
 This collection began as a personal set of PHP snippets in 2021 and was refined over the following months for quick typing followed by editing. It is now published as a reusable VS Code snippet pack.

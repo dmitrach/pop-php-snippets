@@ -9,40 +9,65 @@ permissions:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+
     permissions:
       contents: write
       id-token: write
+
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
-          node-version: 22
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
           cache: npm
+          package-manager-cache: false
 
-      - run: npm ci
-      - run: xvfb-run -a npm run test:all
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8 # 2.41.0
+        with:
+          php-version: '8.3'
+          tools: none
+          coverage: none
 
-      - name: Package VSIX
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: xvfb-run -a npm run test:all
+
+      - name: Verify release version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
+
           if [[ "$RELEASE_TAG" != "v$PACKAGE_VERSION" ]]; then
-            echo "Release tag $RELEASE_TAG does not match package version $PACKAGE_VERSION" >&2
+            echo "Release tag does not match package.json version"
             exit 1
           fi
-          npm run package:extension
-          VSIX_PATH="pop-php-snippets-$PACKAGE_VERSION.vsix"
-          test -f "$VSIX_PATH"
-          echo "VSIX_PATH=$VSIX_PATH" >> "$GITHUB_ENV"
+
+      - name: Package VSIX
+        run: npm run package:extension
 
       - name: Attach VSIX to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$RELEASE_TAG" "$VSIX_PATH" --clobber
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release upload "$RELEASE_TAG" \
+            "pop-php-snippets-$VERSION.vsix" \
+            --clobber
 
-      - name: Publish VSIX to Visual Studio Marketplace
-        run: npx --yes @vscode/vsce@4.0.2 publish --packagePath "$VSIX_PATH" --oidc
+      - name: Publish to Visual Studio Marketplace
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          npx --yes @vscode/vsce@4.1.1 publish \
+            --packagePath "pop-php-snippets-$VERSION.vsix" \
+            --oidc
